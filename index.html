@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>外环远征 · Dual Polarity Resonance</title>
+  <script type="module" crossorigin src="./assets/release-DGWFGGv1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+  <link rel="stylesheet" crossorigin href="./assets/release-DT0AO5fV.css">
+  <link rel="stylesheet" crossorigin href="./assets/sector-x8Te9Wap.css">
+  <meta name="description" content="在浏览器试玩 Dual Polarity: Resonance 外环远征，或下载 Windows x64 即开版。">
+  <link rel="stylesheet" href="./downloads.css">
+</head>
+<body data-edition="release">
+  <section class="arrival" id="arrival" aria-labelledby="arrival-title">
+    <div class="arrival-copy">
+      <p class="wordmark">DUAL POLARITY / RESONANCE</p>
+      <h1 id="arrival-title">外环远征</h1>
+      <p class="arrival-intro">以双极之力穿越三座星域。在弹幕交汇处，寻找共振的时机。</p>
+      <div class="arrival-card">
+        <p id="arrival-status" class="arrival-state" role="status">正在读取远征档案</p>
+        <p id="arrival-detail" class="arrival-detail">准备航线、操作设置与本机图形。</p>
+        <progress id="arrival-progress" max="3" value="1" aria-label="启动进度"></progress>
+        <div class="arrival-actions">
+          <button class="primary" id="arrival-enter" type="button" disabled>开启声音进入</button>
+          <button id="arrival-quiet" type="button" disabled>静音进入</button>
+          <button id="arrival-retry" type="button" hidden>重新加载</button>
+        </div>
+        <a class="download-jump" href="#downloads">Windows 下载</a>
+        <noscript>请允许 JavaScript，然后重新打开游戏。</noscript>
+      </div>
+    </div>
+    <div class="arrival-art" aria-hidden="true">
+      <i class="arrival-orbit"></i><i class="arrival-orbit"></i><i class="arrival-world"></i>
+      <i class="arrival-cold"></i><i class="arrival-hot"></i>
+    </div>
+  </section>
+  <main id="game" hidden>
+    <header class="top">
+      <div><p class="wordmark">DUAL POLARITY / RESONANCE</p><h1>外环远征</h1></div>
+      <div class="top-tools">
+        <button id="audio" type="button">开启声音</button>
+        <button id="pause" type="button" disabled>暂停</button>
+      </div>
+    </header>
+    <div class="cockpit">
+      <div class="hud" id="hud">
+        <div><small>机体生命</small><strong id="health">4 / 4</strong><small id="escort" hidden></small></div>
+        <div><small>极性</small><strong id="polarity" data-polarity="0">○ 冷蓝</strong></div>
+        <div><small>能量</small><strong id="energy">0 / 100</strong></div>
+        <div><small>时间</small><strong id="time">00:00</strong></div>
+        <div><small>得分</small><strong id="score">0</strong></div>
+      </div>
+      <ol id="route" class="route" aria-label="三星域航线"></ol>
+      <div class="field">
+        <canvas id="viewport" tabindex="0" aria-label="外环远征战场"></canvas>
+        <div class="flight-label"><span id="location">漂流信标</span><span id="warning"></span></div>
+        <div id="boss" class="boss" hidden>
+          <strong id="boss-name"></strong><small id="guard" hidden></small><progress id="boss-hp" max="1" value="1" aria-label="守卫生命"></progress>
+        </div>
+        <div id="cue" class="cue"></div>
+        <section id="overlay" class="overlay">
+          <div class="panel">
+            <p id="eyebrow" class="wordmark">外环远征 / 航线规划</p>
+            <h2 id="headline">进入星域</h2>
+            <p id="description">按种子穿越灰烬铸海、镜潮极光和碎轨裂隙，击破每个星域的守卫。</p>
+            <div id="launch-options" class="form">
+              <label>种子<input id="seed" inputmode="numeric" type="number" value="42" min="0" max="4294967295" step="1"></label>
+              <label>航线<select id="difficulty"><option value="standard">标准</option><option value="stress">高压</option></select></label>
+            </div>
+            <div id="choices" class="cards" hidden></div>
+            <dl id="results" hidden></dl>
+            <div class="actions">
+              <button id="start" class="primary" type="button">发射</button>
+              <button id="resume" class="primary" type="button" hidden>继续</button>
+              <button id="continue" class="primary" type="button" hidden>进入下一轮</button>
+              <button id="retry" type="button" hidden>用同一种子重开</button>
+              <button id="menu" type="button" hidden>返回机库</button>
+              <button id="save" type="button" hidden>保存回放</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p id="keys" class="key-strip">WASD / 方向键移动 · Space 射击 · K 切换极性 · L 反击 / 共振 · Esc 暂停</p>
+    </div>
+    <p id="status" role="status">正在初始化 WebGL2…</p>
+    <details id="settings">
+      <summary>设置 · 回放</summary>
+      <div class="settings">
+        <label>画质<select id="quality"><option value="low">低</option><option value="medium">中</option><option value="high" selected>高</option></select></label>
+        <label class="toggle"><input type="checkbox" id="reduced">减弱动效</label>
+        <div id="buses" class="buses"></div>
+        <div id="bindings" class="actions"></div>
+        <div class="actions">
+          <label class="upload">导入回放<input id="file" type="file" accept=".json,application/json"></label>
+          <button id="sample" type="button">播放远征录像</button>
+          <label>回放速度<select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+          <button id="verify" type="button" disabled>快速校验至结尾</button>
+          <button id="capture" type="button">保存当前画面</button>
+        </div>
+      </div>
+      <details>
+        <summary>视听验证</summary>
+        <div class="actions">
+          <label>验证星域<select id="bench-zone">
+            <option value="rift">碎轨裂隙</option><option value="foundry">灰烬铸海</option><option value="aurora">镜潮极光</option>
+          </select></label>
+          <button id="jump" type="button">定位至 Boss 二阶段</button>
+          <button id="restore" type="button">复测图形恢复</button>
+          <button id="debug-export" type="button">导出导演状态</button>
+          <label>采样缓冲<select id="bench-size"><option value="window">当前窗口</option><option value="1080p">1920×1080</option></select></label>
+          <button id="bench" type="button">运行 Boss 音频性能测试</button>
+          <button id="mix" type="button">导出配乐样片</button>
+        </div>
+        <small id="debug"></small>
+        <pre id="measure" hidden></pre>
+        <output id="restore-info"></output>
+        <div id="foreground-tools" hidden>
+          <label class="upload">载入 30 分钟验证录像<input id="foreground-file" type="file" accept=".json,application/json"></label>
+          <button id="foreground-start" type="button">开始前台长测</button>
+          <button id="foreground-save" type="button" hidden>下载长测数据</button>
+          <p id="foreground-status" role="status"></p>
+        </div>
+      </details>
+    </details>
+  </main>
+
+  <section class="public-downloads" id="downloads" aria-labelledby="downloads-title">
+    <div>
+      <h2 id="downloads-title">Windows 下载</h2>
+      <p>Windows 10 / 11 x64。也可以直接在网页试玩。</p>
+      <ul>
+        <li>
+          <a class="portable-download" href="./downloads/Resonance-1.0.0-Windows-x64-Portable.zip" download>下载即开版</a>
+          <p>解压后双击「开始游戏.exe」，无需安装。</p>
+        </li>
+        <li><a href="./downloads/Resonance-1.0.0-Windows-x64-Installer.zip" download>下载安装版（备选）</a></li>
+      </ul>
+    </div>
+  </section>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('#arrival-status').textContent='请通过本地服务打开';
+      document.querySelector('#arrival-detail').textContent='网页版启动方法见解压包中的 RUN.md。';
+      document.querySelector('#arrival-progress').hidden=true;
+    }
+  </script>
+</body>
+</html>

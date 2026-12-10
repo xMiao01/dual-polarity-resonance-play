@@ -1,0 +1,59 @@
+.download-jump {
+  display: inline-block;
+  margin-top: 1.1rem;
+  color: #9bbbd5;
+}
+
+.public-downloads {
+  padding: 3rem clamp(1rem, 5vw, 4rem);
+  border-top: 1px solid #263851;
+  background: #0b1320;
+  color: #e7f2fa;
+}
+
+.public-downloads > div {
+  max-width: 65rem;
+  margin-inline: auto;
+}
+
+.public-downloads h2 {
+  margin: 0 0 .65rem;
+  font-size: 1.5rem;
+}
+
+.public-downloads p {
+  margin: .6rem 0;
+  color: #aec6d9;
+}
+
+.public-downloads ul {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  list-style: none;
+}
+
+.public-downloads a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b6d9ef;
+}
+
+.public-downloads .portable-download {
+  padding: .6rem 1rem;
+  border-radius: .45rem;
+  color: #07121b;
+  background: #8fe1ff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-jump:focus-visible,
+.public-downloads a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
