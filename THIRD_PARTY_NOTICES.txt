@@ -291,3 +291,8 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Web expedition music (adapted excerpts, performed by Web Audio, no third-party recordings):
+J.S. Bach BWV 846, Bach-Gesellschaft Ausgabe XIV, ed. Franz Kroll, 1866.
+W.A. Mozart K.525 I, Mozarts Werke XIII/9, Breitkopf & Haertel, 1883.
+L. van Beethoven Op.125 IV, Breitkopf & Haertel, ca. 1864.
