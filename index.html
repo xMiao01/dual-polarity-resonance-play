@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>外环远征 · Dual Polarity Resonance</title>
-  <script type="module" crossorigin src="./assets/release-c7LDB586.js"></script>
+  <script type="module" crossorigin src="./assets/release-DBuzRWpu.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-  <link rel="stylesheet" crossorigin href="./assets/release-CrGnswOk.css">
+  <link rel="stylesheet" crossorigin href="./assets/release-W3fxylKs.css">
   <link rel="stylesheet" crossorigin href="./assets/sector-x8Te9Wap.css">
   <meta name="description" content="在浏览器试玩 Dual Polarity: Resonance 外环远征，或下载 Windows x64 即开版。">
   <link rel="stylesheet" href="./downloads.css">
 </head>
-<body data-edition="release">
+<body data-edition="release" data-version="1.1.0">
   <section class="arrival" id="arrival" aria-labelledby="arrival-title">
     <div class="arrival-copy">
       <p class="wordmark">DUAL POLARITY / RESONANCE</p>
@@ -40,6 +40,11 @@
     <header class="top">
       <div><p class="wordmark">DUAL POLARITY / RESONANCE</p><h1>外环远征</h1></div>
       <div class="top-tools">
+        <div id="flight-tools" role="group" aria-label="飞行技能" hidden>
+          <button id="flight-auto" type="button" aria-pressed="false">自动攻击</button>
+          <button id="flight-switch" type="button" title="切换极性，吸收同色弹幕"></button>
+          <button id="flight-counter" type="button" title="消耗能量，清除敌弹并反击"></button>
+        </div>
         <button id="audio" type="button">开启声音</button>
         <button id="pause" type="button" disabled>暂停</button>
       </div>
@@ -68,6 +73,11 @@
             <div id="launch-options" class="form">
               <label>种子<input id="seed" inputmode="numeric" type="number" value="42" min="0" max="4294967295" step="1"></label>
               <label>航线<select id="difficulty"><option value="standard">标准</option><option value="stress">高压</option></select></label>
+            </div>
+            <div id="flight-guide">
+              <button id="guide-auto" type="button" aria-pressed="false">自动攻击</button>
+              <span id="fire-help"></span>
+              <p id="skill-help"></p>
             </div>
             <div id="choices" class="cards" hidden></div>
             <dl id="results" hidden></dl>
@@ -145,13 +155,13 @@
   <section class="public-downloads" id="downloads" aria-labelledby="downloads-title">
     <div>
       <h2 id="downloads-title">Windows 下载</h2>
-      <p>Windows 10 / 11 x64。也可以直接在网页试玩。</p>
+      <p>1.1.0 · Windows 10 / 11 x64。与网页版同步，可离线游玩。</p>
       <ul>
         <li>
-          <a class="portable-download" href="./downloads/Resonance-1.0.0-Windows-x64-Portable.zip" download>下载即开版</a>
+          <a class="portable-download" href="./downloads/Resonance-1.0.0-Windows-x64-Portable.zip?v=1.1.0" download="Resonance-1.1.0-Windows-x64-即开版.zip">下载即开版</a>
           <p>解压后双击「开始游戏.exe」，无需安装。</p>
         </li>
-        <li><a href="./downloads/Resonance-1.0.0-Windows-x64-Installer.zip" download>下载安装版（备选）</a></li>
+        <li><a href="./downloads/Resonance-1.0.0-Windows-x64-Installer.zip?v=1.1.0" download="Resonance-1.1.0-Windows-x64.zip">下载安装版（备选）</a></li>
       </ul>
     </div>
   </section>
